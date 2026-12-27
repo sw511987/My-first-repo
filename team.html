@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>suixin 的 AI 员工小队</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#14101f;color:#f3efff;min-height:100vh;padding:28px 16px 40px;background-image:radial-gradient(600px 300px at 50% -60px,rgba(140,100,255,.35),transparent),radial-gradient(400px 220px at 90% 110%,rgba(255,170,60,.14),transparent)}
+  .wrap{max-width:640px;margin:0 auto}
+  .kicker{text-align:center;font-size:12px;letter-spacing:.35em;color:#b9a8ff}
+  h1{text-align:center;font-size:30px;margin:10px 0 6px}
+  h1 .gold{color:#ffc95c}
+  .sub{text-align:center;color:#a99fd0;font-size:14px;margin-bottom:26px}
+  .office{background:linear-gradient(180deg,#241b3d,#1b1430);border:1px solid #3a2d63;border-radius:20px;padding:22px 16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .floor-label{font-size:11px;letter-spacing:.25em;color:#8f7fd6;margin:2px 4px 14px}
+  .captain{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,rgba(255,201,92,.16),rgba(140,100,255,.14));border:1px solid rgba(255,201,92,.45);border-radius:16px;padding:14px 16px;margin-bottom:16px;cursor:pointer}
+  .avatar{width:52px;height:52px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;background:#2e2260;border:1px solid #4a3a8a;animation:bob 2.6s ease-in-out infinite}
+  .captain .avatar{background:linear-gradient(145deg,#ffc95c,#ff9d5c);border:none}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+  .name{font-weight:700;font-size:16px}
+  .role{font-size:12.5px;color:#bdb1e8;margin-top:2px;line-height:1.5}
+  .badge{margin-left:auto;flex:none;font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(80,220,150,.15);color:#5fe3a1;border:1px solid rgba(80,220,150,.4)}
+  .badge::before{content:"● ";font-size:9px}
+  .team{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  @media(max-width:520px){.team{grid-template-columns:1fr}}
+  .member{background:#201839;border:1px solid #372a5e;border-radius:16px;padding:16px 14px;cursor:pointer;transition:transform .15s,border-color .15s}
+  .member:active{transform:scale(.98)}
+  .member .avatar{width:44px;height:44px;font-size:22px;margin-bottom:10px}
+  .member:nth-child(2) .avatar{animation-delay:.5s}
+  .member:nth-child(3) .avatar{animation-delay:1s}
+  .task{font-size:12.5px;color:#cfc6f2;line-height:1.6;margin-top:8px}
+  .done{color:#5fe3a1;font-weight:700}
+  .bubble{margin-top:16px;background:#120d22;border:1px dashed #4a3a8a;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;min-height:56px}
+  .bubble b{color:#ffc95c}
+  .board{margin-top:18px;background:#1b1430;border:1px solid #3a2d63;border-radius:20px;padding:20px 18px}
+  .board h2{font-size:16px;margin-bottom:14px}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #2c2150;font-size:14px;line-height:1.6}
+  .row:first-of-type{border-top:none}
+  .check{flex:none;width:22px;height:22px;border-radius:7px;background:rgba(80,220,150,.16);color:#5fe3a1;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+  .row small{display:block;color:#a99fd0;font-size:12.5px}
+  .foot{text-align:center;color:#8f7fd6;font-size:12.5px;margin-top:22px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">AI TEAM OFFICE</div>
+  <h1>suixin 的 <span class="gold">AI 员工小队</span></h1>
+  <p class="sub">你只跟队长说一句话，剩下的分工、派活、汇总，全在这一层楼里办。</p>
+
+  <div class="office">
+    <div class="floor-label">8F · 小队办公室</div>
+
+    <div class="captain" onclick="say('Muse 队长','收到 suixin 的活，我来拆任务、派队员、盯进度，最后把结果汇总成一份交给你。你不用管中间发生了什么。')">
+      <div class="avatar">🧭</div>
+      <div>
+        <div class="name">Muse · 队长</div>
+        <div class="role">拆任务 / 派活 / 汇总汇报</div>
+      </div>
+      <span class="badge">在线</span>
+    </div>
+
+    <div class="team">
+      <div class="member" onclick="say('调研员','今天查了丹麦跨年冷知识：旧盘子摔亲友家门口比人气，午夜站椅子上跳进新年。查资料、看网页、拆爆款，都是我的活。')">
+        <div class="avatar">🔍</div>
+        <div class="name">调研员</div>
+        <div class="role">查资料 · 看网页</div>
+        <p class="task">今日任务：2027 跨年冷知识<br><span class="done">✓ 已交活</span></p>
+      </div>
+      <div class="member" onclick="say('文案员','今天写了 3 条抖音选题，比如「我让 AI 当队长，它给我建了人生第一个 GitHub 仓库」。标题、文案、脚本，交给我。')">
+        <div class="avatar">✍️</div>
+        <div class="name">文案员</div>
+        <div class="role">写标题 · 想选题</div>
+        <p class="task">今日任务：3 条抖音选题文案<br><span class="done">✓ 已交活</span></p>
+      </div>
+      <div class="member" onclick="say('程序员','今天给倒计时页面加了跨年烟花和许愿框，已经更新进 My-first-repo。做页面、改代码、提交仓库，都是我的活。')">
+        <div class="avatar">💻</div>
+        <div class="name">程序员</div>
+        <div class="role">做页面 · 改代码</div>
+        <p class="task">今日任务：烟花 + 许愿框升级<br><span class="done">✓ 已交活</span></p>
+      </div>
+    </div>
+
+    <div class="bubble" id="bubble">👆 点一点队长或队员，听听他们今天都干了什么。</div>
+  </div>
+
+  <div class="board">
+    <h2>📋 今日战报 · 12 月 27 日</h2>
+    <div class="row"><span class="check">✓</span><div>拆解抖音爆款视频<small>小账号 369 粉，选题跑量、账号未立住——结论已汇报</small></div></div>
+    <div class="row"><span class="check">✓</span><div>三名队员同时开工演示<small>调研、文案、程序三条线并行，队长汇总</small></div></div>
+    <div class="row"><span class="check">✓</span><div>倒计时页面升级并入库<small>跨年烟花 + 新年许愿框，已更新到 My-first-repo</small></div></div>
+  </div>
+
+  <p class="foot">别人还在一个个手动切换 AI，<br>suixin 已经直接给小队派活了。</p>
+</div>
+<script>
+  function say(who, text){
+    document.getElementById('bubble').innerHTML = '<b>' + who + '：</b>' + text;
+  }
+</script>
+</body>
+</html>
